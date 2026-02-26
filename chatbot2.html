@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Tech Chat Assistant</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .js-container {
+      width: 400px;
+      height: 600px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background-color: #198754;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .messages-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px;
+      background-color: #f8f9fa;
+    }
+
+    .message-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 75%;
+      padding: 8px 12px;
+      border-radius: 15px;
+      font-size: 14px;
+    }
+
+    .robot-row {
+      align-self: flex-start;
+      background-color: #e9ecef;
+      color: #333;
+    }
+
+    .user-row {
+      align-self: flex-end;
+      background-color: #198754;
+      color: white;
+      flex-direction: row-reverse;
+    }
+
+    img {
+      border-radius: 50%;
+    }
+
+    .chat-input-container {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+      background: white;
+    }
+
+    .chat-input {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      flex-grow: 1;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: #198754;
+    }
+
+    .send-btn {
+      background-color: rgb(25,135,84);
+      color: white;
+      padding: 12px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .send-btn:hover {
+      background-color: #157347;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <script type="text/babel">
+
+    function ChatInput({chatMessages,setChatMessages}) {
+      const [inputText,SetInputText]=React.useState('')
+
+      function saveInputText(event){
+        SetInputText(event.target.value)
+      }
+
+      function getBotResponse(input){
+        const text = input.toLowerCase()
+
+        if(text.includes("hi") || text.includes("hello")){
+          return "Hello 👋 How can I help you today?"
+        }
+        if(text.includes("hello")){
+          return "Hello 👋 How can I help you today?"
+        }
+         if (text.includes("date") || text.includes("today")) {
+        const today = new Date()
+        return "Today's date is: " + today.toDateString()
+        }
+        if (text.includes("who are you")) {
+       return "I am a technical chatbot 🤖 built using React. I can answer programming related questions."
+       }
+        if(text.includes("how are you")){
+          return "I'm just code, but I'm running perfectly 😄"
+        }
+        if (text.includes("good morning")) {
+       return "Good Morning ☀ Have a productive day!"
+       }
+
+       if (text.includes("good afternoon")) {
+       return "Good Afternoon 🌤 Hope your day is going great!"
+       }
+
+        if (text.includes("good evening")) {
+        return "Good Evening 🌙 How was your day?"
+       }
+
+        if(text.includes("what is html")){
+          return "HTML stands for HyperText Markup Language. It is used to structure web pages."
+        }
+
+        if(text.includes("what is css")){
+          return "CSS stands for Cascading Style Sheets. It is used to style web pages."
+        }
+
+        if(text.includes("what is javascript")){
+          return "JavaScript is a programming language used to make web pages interactive."
+        }
+
+        if(text.includes("what is react")){
+          return "React is a JavaScript library used to build user interfaces using components."
+        }
+
+        if(text.includes("what is api")){
+          return "API stands for Application Programming Interface. It allows two applications to communicate."
+        }
+
+        if(text.includes("what is full stack")){
+          return "A Full Stack Developer works on both frontend and backend of applications."
+        }
+
+        if(text.includes("what is html")){
+         return "HTML is the standard markup language used to create web pages."
+        }
+
+        if(text.includes("what is css")){
+          return "CSS is used to style and design web pages."
+        }
+
+        if(text.includes("what is javascript")){
+          return "JavaScript is a programming language used to make websites interactive."
+        }
+
+        if(text.includes("what is react")){
+          return "React is a JavaScript library used to build user interfaces."
+        }
+
+        if(text.includes("what is node js")){
+          return "Node.js is a JavaScript runtime used to build backend applications."
+        }
+
+        if(text.includes("what is express")){
+          return "Express.js is a backend framework for Node.js."
+        }
+
+        if(text.includes("what is mongodb")){
+          return "MongoDB is a NoSQL database used to store application data."
+        }
+
+        if(text.includes("what is api")){
+          return "API stands for Application Programming Interface. It allows communication between software systems."
+        }
+
+        if(text.includes("what is rest api")){
+          return "REST API is a web service that follows REST architecture principles."
+        }
+
+        if(text.includes("what is json")){
+          return "JSON is a lightweight data format used for storing and exchanging data."
+        }
+
+        if(text.includes("what is git")){
+          return "Git is a version control system used to track code changes."
+        }
+
+        if(text.includes("what is github")){
+          return "GitHub is a platform to host and manage Git repositories."
+        }
+
+        if(text.includes("what is frontend")){
+          return "Frontend is the part of a website users interact with."
+        }
+
+        if(text.includes("what is backend")){
+          return "Backend is the server-side logic that handles data and business rules."
+        }
+
+        if(text.includes("what is database")){
+          return "A database is a system used to store and manage data."
+        }
+
+        if(text.includes("what is sql")){
+          return "SQL is a language used to manage relational databases."
+        }
+
+        if(text.includes("what is python")){
+          return "Python is a popular programming language known for its simplicity."
+        }
+
+        if(text.includes("what is java")){
+          return "Java is an object-oriented programming language used for building applications."
+        }
+
+        if(text.includes("what is artificial intelligence")){
+          return "Artificial Intelligence is the simulation of human intelligence by machines."
+        }
+
+        if(text.includes("what is machine learning")){
+          return "Machine Learning is a branch of AI that enables systems to learn from data."
+        }
+
+        if(text.includes("what is oops")){
+          return "OOPS stands for Object-Oriented Programming System."
+       }
+
+       if(text.includes("what is inheritance")){
+              return "Inheritance allows a class to acquire properties of another class."
+            }
+
+      if(text.includes("what is polymorphism")){
+              return "Polymorphism allows objects to behave differently based on context."
+            }
+
+      if(text.includes("what is encapsulation")){
+              return "Encapsulation means wrapping data and methods into a single unit."
+            }
+
+            if(text.includes("what is abstraction")){
+              return "Abstraction hides complex implementation details from users."
+            }
+
+            if(text.includes("difference between let and var")){
+              return "let is block-scoped while var is function-scoped."
+            }
+
+            if(text.includes("difference between http and https")){
+              return "HTTPS is secure while HTTP is not encrypted."
+            }
+
+            if(text.includes("what is debugging")){
+              return "Debugging is the process of fixing errors in code."
+            }
+
+            if(text.includes("what is responsive design")){
+              return "Responsive design makes websites adapt to different screen sizes."
+            }
+
+            if(text.includes("what is bootstrap")){
+              return "Bootstrap is a CSS framework for building responsive websites."
+            }
+
+            if(text.includes("what is android")){
+                return "Android is a mobile operating system developed by Google."
+              }
+
+              if(text.includes("what is ios")){
+                return "iOS is Apple's mobile operating system."
+              }
+
+              if(text.includes("what is seo")){
+                return "SEO stands for Search Engine Optimization."
+              }
+
+              if(text.includes("what is digital marketing")){
+                return "Digital marketing promotes products using online platforms."
+              }
+
+              if(text.includes("what is ecommerce")){
+                return "E-commerce is buying and selling products online."
+              }
+
+              if(text.includes("what is freelancer")){
+                return "A freelancer is a self-employed professional offering services."
+              }
+
+              if(text.includes("how to prepare for interview")){
+                return "Practice technical questions, improve communication, and revise core concepts."
+              }
+
+              if(text.includes("how to learn coding")){
+                return "Start with basics, practice daily, and build small projects."
+              }
+
+              if(text.includes("what is portfolio")){
+                return "A portfolio showcases your skills and projects."
+              }
+
+              if(text.includes("what is resume")){
+                return "A resume is a document summarizing your skills and experience."
+              }
+                      return "Sorry, I don't understand that yet. Try asking a technical question 😊"
+      }
+  
+      function sendMessage(){
+        if(!inputText.trim()) return;
+
+        const newChatMessages=[
+          ...chatMessages,
+          {
+            message:inputText,
+            sender:"user",
+            id:crypto.randomUUID()
+          }
+        ]
+
+        const response=getBotResponse(inputText)
+
+        setChatMessages([
+          ...newChatMessages,
+          {
+            message:response,
+            sender:"robot",
+            id:crypto.randomUUID()
+          }
+        ])
+
+        SetInputText('')
+      }
+
+      return (
+        <div className="chat-input-container">
+          <input 
+            placeholder="Ask something technical..."
+            onChange={saveInputText}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                sendMessage();
+              }
+            }}
+            value={inputText}
+            className="chat-input"
+          />
+          <button 
+            onClick={sendMessage}
+            className="send-btn">
+            Send
+          </button>
+        </div>
+      )
+    }
+
+
+    function ChatMessage({ message, sender }) {
+
+      const isRobot = sender === "robot";
+
+      return (
+        <div className={`message-row ${isRobot ? 'robot-row' : 'user-row'}`}>
+          {isRobot && <img src="robot.png" width="35" />}
+          {message}
+          {!isRobot && <img src="user.png" width="35" />}
+        </div>
+      )
+    }
+    function ChatMessages({chatMessages}) {
+      return (
+        <div className="messages-wrapper">
+          {chatMessages.map((chatMessage) => {
+            return (
+              <ChatMessage
+                message={chatMessage.message}
+                sender={chatMessage.sender}
+                key={chatMessage.id}
+              />
+            )
+          })}
+        </div>
+      )
+    }
+
+
+    function App(){
+
+      const [chatMessages,setChatMessages]= React.useState([])
+
+      return(
+        <>
+          <div className="chat-header">
+            💬 Tech Chat Assistant
+          </div>
+
+          <ChatMessages chatMessages={chatMessages} />
+
+          <ChatInput
+            chatMessages={chatMessages}
+            setChatMessages={setChatMessages}
+          />
+        </>
+      )
+    }
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App/>);
+
+  </script>
+</body>
+</html>
+
+
+
